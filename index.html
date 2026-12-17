@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocean World | Khám phá đại dương</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#061d32;
+  --panel:#0b3049;
+  --cyan:#75f5e8;
+  --blue:#20b9d5;
+  --white:#edffff;
+  --muted:#a9cbd6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Nunito,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.8;
+}
+header{
+  position:sticky;top:0;z-index:10;
+  background:#041a2bf2;
+  border-bottom:1px solid #75f5e833;
+  padding:15px 6%;
+  display:flex;align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.logo{
+  font-weight:900;letter-spacing:2px;
+  color:var(--cyan);font-size:20px;
+}
+header a{
+  color:var(--white);
+  text-decoration:none;font-weight:700;
+}
+.hero{
+  min-height:370px;
+  padding:80px 8%;
+  text-align:center;
+  background:
+  linear-gradient(#031a30a8,#031a30e8),
+  url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1600") center/cover;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+}
+.hero small{
+  color:var(--cyan);letter-spacing:4px;
+  font-weight:900;
+}
+.hero h1{
+  font:800 clamp(40px,7vw,75px) "Playfair Display",serif;
+  color:var(--cyan);margin:12px 0;
+}
+.hero p{max-width:650px;color:#e0faff}
+.container{
+  max-width:1100px;margin:auto;
+  padding:45px 20px;
+}
+.toolbar{
+  display:flex;gap:12px;flex-wrap:wrap;
+  margin-bottom:30px;
+}
+input{
+  flex:1;min-width:220px;
+  padding:13px 17px;border-radius:12px;
+  border:1px solid #75f5e855;
+  background:#0b3049;color:white;
+  font:inherit;outline:none;
+}
+button{
+  cursor:pointer;border:0;
+  border-radius:12px;padding:12px 18px;
+  font:700 14px Nunito,sans-serif;
+  transition:.25s;
+}
+button:hover{transform:translateY(-2px)}
+.primary{
+  background:var(--cyan);color:#062438;
+}
+.secondary{
+  background:#14516b;color:white;
+}
+.section-title{
+  color:var(--cyan);
+  font:700 30px "Playfair Display",serif;
+  margin-bottom:20px;
+}
+.intro{
+  color:var(--muted);
+  margin-bottom:25px;
+}
+.layout{
+  display:grid;
+  grid-template-columns:245px 1fr;
+  gap:25px;
+  align-items:start;
+}
+.sidebar{
+  position:sticky;top:90px;
+  background:var(--panel);
+  padding:20px;border-radius:18px;
+  border:1px solid #75f5e822;
+}
+.sidebar h3{color:var(--cyan);margin-bottom:12px}
+.sidebar a{
+  display:block;text-decoration:none;
+  color:#d3f3f5;padding:9px 5px;
+  border-bottom:1px solid #ffffff12;
+  font-size:14px;
+}
+.sidebar a:hover{color:var(--cyan)}
+.article{
+  background:var(--panel);
+  border:1px solid #75f5e822;
+  padding:27px;border-radius:20px;
+  margin-bottom:22px;
+  scroll-margin-top:90px;
+}
+.article h2{
+  color:var(--cyan);
+  font:700 26px "Playfair Display",serif;
+  margin-bottom:13px;
+}
+.article h3{color:#8beee6;margin:18px 0 7px}
+.article p{color:#d6edf1;margin:10px 0}
+.article ul{padding-left:23px;color:#d6edf1}
+.article li{margin:7px 0}
+.article .fact{
+  margin-top:17px;padding:14px;
+  background:#75f5e812;
+  border-left:3px solid var(--cyan);
+  border-radius:7px;color:var(--cyan);
+}
+.article img{
+  width:100%;max-height:260px;
+  object-fit:cover;border-radius:13px;
+  margin:15px 0;
+}
+.save{
+  float:right;background:#14516b;color:white;
+}
+.save.active{background:var(--cyan);color:#062438}
+.hidden{display:none!important}
+.quiz{
+  background:linear-gradient(145deg,#0d425c,#09283e);
+  padding:25px;border-radius:20px;
+  border:1px solid #75f5e855;
+}
+.quiz h2{color:var(--cyan);margin-bottom:15px}
+.option{
+  display:block;width:100%;
+  text-align:left;margin:10px 0;
+  background:#174b65;color:white;
+  border:1px solid #75f5e833;
+}
+.option:hover{background:#14758a}
+.option:disabled{cursor:default;opacity:.85}
+#feedback{margin:15px 0;color:var(--cyan);font-weight:800}
+footer{
+  text-align:center;padding:35px 15px;
+  background:#031625;color:var(--muted);
+  margin-top:40px;
+}
+footer strong{color:var(--cyan)}
+@media(max-width:750px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static}
+  .article{padding:19px}
+  header{padding:13px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌊 OCEAN WORLD</div>
+  <a href="#home">Trang chủ ↑</a>
+</header>
+
+<section class="hero" id="home">
+  <small>WELCOME TO THE BLUE PLANET</small>
+  <h1>OCEAN WORLD</h1>
+  <p>
+    Khám phá thế giới đại dương kỳ diệu,
+    tìm hiểu những sinh vật bí ẩn và chung tay
+    bảo vệ ngôi nhà xanh của chúng ta.
+  </p>
+  <br>
+  <button class="primary"
+  onclick="document.getElementById('knowledge').scrollIntoView()">
+    BẮT ĐẦU KHÁM PHÁ ↓
+  </button>
+</section>
+
+<div class="container" id="knowledge">
+
+  <h2 class="section-title">📖 Thư viện kiến thức</h2>
+  <p class="intro">
+    Những kiến thức được biên soạn từ bài thuyết trình
+    Ocean World. Hãy chọn chủ đề bạn muốn tìm hiểu.
+  </p>
+
+  <div class="toolbar">
+    <input id="search"
+    placeholder="🔍 Tìm kiếm kiến thức..."
+    oninput="searchArticles()">
+
+    <button class="secondary"
+    onclick="showAll()">Tất cả bài đọc</button>
+
+    <button class="secondary"
+    onclick="showSaved()">⭐ Đã lưu</button>
+  </div>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <h3>📚 MỤC LỤC</h3>
+      <a href="#ocean">01. Đại dương bao la</a>
+      <a href="#zones">02. Các tầng đại dương</a>
+      <a href="#creatures">03. Sinh vật biển</a>
+      <a href="#coral">04. Rạn san hô</a>
+      <a href="#food">05. Chuỗi thức ăn</a>
+      <a href="#deep">06. Biển sâu kỳ bí</a>
+      <a href="#importance">07. Vai trò đại dương</a>
+      <a href="#threats">08. Những mối đe dọa</a>
+      <a href="#protect">09. Bảo vệ đại dương</a>
+      <a href="#quiz">10. Kiểm tra kiến thức</a>
+    </aside>
+
+    <main id="articles">
+
+      <article class="article" id="ocean" data-title="đại dương bao la">
+        <button class="save" onclick="saveArticle(this)">☆ Lưu</button>
+        <h2>01. Đại dương bao la 🌍</h2>
+        <p>
+          Đại dương là một trong những thành phần quan trọng
+          nhất của Trái Đất. Những vùng nước mênh mông này
+          bao phủ khoảng 71% bề mặt hành tinh.
+        </p>
+        <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1000" alt="Đại dương xanh">
+        <h3>Đại dương có vai trò gì?</h3>
+        <ul>
+          <li>Điều hòa khí hậu và nhiệt độ Trái Đất.</li>
+          <li>Là môi trường sống của vô số sinh vật.</li>
+          <li>Tham gia vào chu trình nước và carbon.</li>
+          <li>Cung cấp nguồn tài nguyên cho con người.</li>
+        </ul>
+        <div class="fact">
+          💡 Bạn có biết? Đại dương bao phủ khoảng 71%
+          diện tích bề mặt Trái Đất.
+        </div>
+      </article>
+
+      <article class="article" id="zones" data-title="các tầng đại dương">
+        <button class="save" onclick="saveArticle(this)">☆ Lưu</button>
+        <h2>02. Các tầng đại dương 🌊</h2>
+        <p>
+          Ánh sáng, nhiệt độ và áp suất thay đổi theo độ sâu.
+          Vì vậy, đại dương được chia thành nhiều vùng khác nhau.
+        </p>
+        <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=1000" alt="Thế giới dưới nước">
+        <h3>Ba vùng tiêu biểu</h3>
+        <ul>
+          <li><b>Tầng ánh sáng:</b> Nhận được nhiều ánh sáng Mặt Trời,
+          là nơi có nhiều hoạt động quang hợp.</li>
+          <li><b>Tầng chạng vạng:</b> Ánh sáng yếu dần,
+          thực vật khó thực hiện quang hợp.</li>
+          <li><b>Tầng tối:</b> Gần như không có ánh sáng Mặt Trời,
+          nhiệt độ thấp và áp suất lớn.</li>
+        </ul>
+        <div class="fact">
+          💡 Càng xuống sâu, điều kiện sống càng khác biệt
+          và sinh vật phải có những đặc điểm thích nghi riêng.
+        </div>
+      </article>
+
+      <article class="article" id="creatures" data-title="sinh vật biển">
+        <button class="save" onclick="saveArticle(this)">☆ Lưu</button>
+        <h2>03. Những sinh vật biển kỳ thú 🐬</h2>
+        <p>
+          Đại dương là ngôi nhà của rất nhiều loài động vật.
+          Mỗi loài sở hữu những đặc điểm độc đáo để tồn tại
+          trong môi trường sống của mình.
+        </p>
+
+        <h3>🐋 Cá voi xanh</h3>
+        <p>
+          Là loài động vật lớn nhất còn tồn tại trên Trái Đất.
+          Thức ăn chủ yếu của chúng là nhuyễn thể krill nhỏ bé.
+        </p>
+
+        <h3>🐬 Cá heo</h3>
+        <p>
+          Cá heo là động vật có vú sống dưới nước.
+          Chúng giao tiếp bằng âm thanh và sử dụng tiếng vang
+          để nhận biết môi trường.
+        </p>
+
+        <h3>🐙 Bạch tuộc</h3>
+        <p>
+          Bạch tuộc có khả năng thay đổi màu sắc và kết cấu da
+          để ngụy trang. Chúng còn có khả năng giải quyết vấn đề
+          và sử dụng xúc tu linh hoạt.
+        </p>
+
+        <h3>🐴 Cá ngựa</h3>
+        <p>
+          Cá ngựa có một đặc điểm sinh sản rất đặc biệt:
+          cá đực có túi ấp trứng và mang trứng cho đến khi
+          cá con được sinh ra.
+        </p>
+
+        <h3>🪼 Sứa biển</h3>
+        <p>
+          Sứa có cơ thể mềm, phần lớn cấu tạo từ nước.
+          Một số loài sở hữu tế bào gây độc trên xúc tu
+          để bắt mồi và tự vệ.
+        </p>
+
+        <h3>🪽 Cá đuối manta</h3>
+        <p>
+          Cá đuối manta có đôi vây ngực rộng như đôi cánh.
+          Chúng bơi uyển chuyển và lọc sinh vật phù du từ nước biển.
+        </p>
+
+        <div class="fact">
+          💡 Mỗi loài sinh vật đều có những đặc điểm
+          thích nghi riêng với môi trường đại dương.
+        </div>
+      </article>
+
+      <article class="article" id="coral" data-title="rạn san hô">
+        <button class="save" onclick="saveArticle(this)">☆ Lưu</button>
+        <h2>04. Rạn san hô – Thành phố dưới biển 🪸</h2>
+        <p>
+          Rạn san hô là hệ sinh thái biển có mức độ đa dạng
+          sinh học rất cao. Chúng được hình thành từ các
+          sinh vật san hô nhỏ bé.
+        </p>
+        <img src="https://images.unsplash.com/photo-1546026423-cc4642628d2b?w=1000" alt="Rạn san hô">
+        <h3>Vì sao rạn san hô quan trọng?</h3>
+        <ul>
+          <li>Cung cấp nơi trú ẩn cho nhiều loài cá.</li>
+          <li>Tạo môi trường kiếm ăn và sinh sản.</li>
+          <li>Góp phần bảo vệ bờ biển trước sóng lớn.</li>
+          <li>Duy trì sự đa dạng sinh học biển.</li>
+        </ul>
+      </article>
+
+      <article class="article" id="food" data-title="chuỗi thức ăn đại dương">
+        <button class="save" onclick="saveArticle(this)">☆ Lưu</button>
+        <h2>05. Chuỗi thức ăn đại dương 🔗</h2>
+        <p>
+          Các sinh vật biển có mối quan hệ dinh dưỡng
+          chặt chẽ với nhau. Năng lượng được truyền từ
+          sinh vật này sang sinh vật khác.
+        </p>
+        <h3>Các mắt xích chính</h3>
+        <ul>
+          <li><b>Sinh vật sản xuất:</b> Thực vật phù du sử dụng
+          ánh sáng để tạo chất hữu cơ.</li>
+          <li><b>Sinh vật tiêu thụ bậc thấp:</b> Động vật phù du
+          và những sinh vật nhỏ ăn sinh vật phù du thực vật.</li>
+          <li><b>Sinh vật tiêu thụ bậc cao:</b> Cá lớn và những
+          động vật săn mồi khác.</li>
+        </ul>
+        <div class="fact">
+          💡 Khi một mắt xích bị suy giảm,
+          sự cân bằng của toàn bộ hệ sinh thái
+          có thể bị ảnh hưởng.
+        </div>
+      </article>
+
+      <article class="article" id="deep" data-title="biển sâu">
+        <button class="save" onclick="saveArticle(this)">☆ Lưu</button>
+        <h2>06. Bí ẩn đại dương sâu thẳm ✨</h2>
+        <p>
+          Vùng biển sâu là một môi trường đặc biệt:
+          thiếu ánh sáng, nhiệt độ thấp và áp suất rất lớn.
+          Tuy nhiên, nhiều sinh vật vẫn thích nghi để tồn tại.
+        </p>
+        <h3>Những sinh vật độc đáo</h3>
+        <ul>
+          <li><b>Cá cần câu:</b> Một số loài có bộ phận phát sáng
+          để thu hút con mồi.</li>
+          <li><b>Mực khổng lồ:</b> Có đôi mắt rất lớn,
+          giúp tiếp nhận ánh sáng yếu.</li>
+          <li><b>Cá mắt thùng:</b> Có phần đầu trong suốt
+          và đôi mắt hình ống đặc biệt.</li>
+          <li><b>Cá rồng biển sâu:</b> Có những đặc điểm
+          thích nghi với môi trường thiếu ánh sáng.</li>
+        </ul>
+        <h3>Hiện tượng phát quang sinh học</h3>
+        <p>
+          Một số sinh vật biển có thể tự tạo ra ánh sáng
+          thông qua phản ứng hóa học trong cơ thể.
+          Ánh sáng này có thể giúp chúng giao tiếp,
+          ngụy trang hoặc thu hút con mồi.
+        </p>
+      </article>
+
+      <article class="article" id="importance" data-title="vai trò đại dương">
+        <button class="save" onclick="saveArticle(this)">☆ Lưu</button>
+        <h2>07. Vai trò của sinh vật biển 🌎</h2>
+        <p>
+          Sinh vật biển không tồn tại độc lập mà liên kết
+          với nhau trong một hệ sinh thái rộng lớn.
+        </p>
+        <ul>
+          <li>Duy trì chuỗi thức ăn và lưới thức ăn.</li>
+          <li>Tham gia chu trình dinh dưỡng.</li>
+          <li>Góp phần điều hòa khí hậu.</li>
+          <li>Duy trì sự đa dạng sinh học.</li>
+          <li>Tạo nên sự cân bằng của môi trường biển.</li>
+        </ul>
+        <div class="fact">
+          💡 Bảo vệ một loài sinh vật cũng là góp phần
+          bảo vệ những mối quan hệ sinh thái liên quan.
+        </div>
+      </article>
+
+      <article class="article" id="threats" data-title="mối đe dọa đại dương">
+        <button class="save" onclick="saveArticle(this)">☆ Lưu</button>
+        <h2>08. Những mối đe dọa đối với đại dương 🧴</h2>
+        <p>
+          Đại dương đang chịu nhiều sức ép từ hoạt động
+          của con người và biến đổi môi trường.
+        </p>
+        <h3>Những vấn đề nổi bật</h3>
+        <ul>
+          <li>Ô nhiễm rác thải nhựa.</li>
+          <li>Đánh bắt thủy sản quá mức.</li>
+          <li>Biến đổi khí hậu và nước biển ấm lên.</li>
+          <li>Suy thoái các rạn san hô.</li>
+          <li>Ô nhiễm từ các hoạt động sản xuất và sinh hoạt.</li>
+        </ul>
+        <div class="fact">
+          ⚠️ Những vấn đề này có thể làm suy giảm
+          đa dạng sinh học và phá vỡ cân bằng hệ sinh thái.
+        </div>
+      </article>
+
+      <article class="article" id="protect" data-title="bảo vệ đại dương">
+        <button class="save" onclick="saveArticle(this)">☆ Lưu</button>
+        <h2>09. Chung tay bảo vệ đại dương 💙</h2>
+        <p>
+          Đại dương là tài sản chung của nhân loại.
+          Bảo vệ đại dương cũng chính là bảo vệ tương lai
+          của các thế hệ tiếp theo.
+        </p>
+        <h3>Những hành động thiết thực</h3>
+        <ul>
+          <li>Hạn chế sử dụng nhựa dùng một lần.</li>
+          <li>Không vứt rác xuống sông, hồ và biển.</li>
+          <li>Tiết kiệm điện và tài nguyên.</li>
+          <li>Không khai thác và tiêu thụ sinh vật biển
+          trái phép hoặc không bền vững.</li>
+          <li>Tham gia hoạt động làm sạch môi trường.</li>
+          <li>Chia sẻ kiến thức bảo vệ đại dương đến mọi người.</li>
+        </ul>
+        <div class="fact">
+          🌱 Hãy bắt đầu từ những hành động nhỏ
+          để tạo nên sự thay đổi lớn!
+        </div>
+      </article>
+
+      <section class="quiz" id="quiz">
+        <h2>🎮 10. Thử thách kiến thức đại dương</h2>
+        <p>Hãy trả lời 5 câu hỏi để kiểm tra những gì bạn đã học!</p>
+        <br>
+        <div id="question"></div>
+        <div id="answers"></div>
+        <div id="feedback"></div>
+        <button class="primary" id="next"
+        onclick="nextQuestion()" style="display:none">
+          Câu tiếp theo →
+        </button>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<footer>
+  <strong>🌊 OCEAN WORLD</strong>
+  <p>Khám phá đại dương – Yêu thương và bảo vệ hành tinh xanh.</p>
+  <p>© 2026 Ocean World | Educational Website</p>
+</footer>
+
+<script>
+/* Tìm kiếm bài đọc */
+function searchArticles(){
+  const keyword=document.getElementById("search")
+    .value.toLowerCase().trim();
+
+  document.querySelectorAll(".article").forEach(article=>{
+    article.classList.toggle("hidden",
+      !article.innerText.toLowerCase().includes(keyword)
+    );
+  });
+}
+
+/* Lưu bài đọc */
+function saveArticle(button){
+  const article=button.closest(".article");
+  const title=article.dataset.title;
+  let saved=JSON.parse(localStorage.getItem("oceanSaved")||"[]");
+
+  if(saved.includes(title)){
+    saved=saved.filter(x=>x!==title);
+    button.innerText="☆ Lưu";
+    button.classList.remove("active");
+  }else{
+    saved.push(title);
+    button.innerText="★ Đã lưu";
+    button.classList.add("active");
+  }
+
+  localStorage.setItem("oceanSaved",JSON.stringify(saved));
+}
+
+function showAll(){
+  document.querySelectorAll(".article")
+    .forEach(a=>a.classList.remove("hidden"));
+  document.getElementById("search").value="";
+}
+
+function showSaved(){
+  const saved=JSON.parse(localStorage.getItem("oceanSaved")||"[]");
+
+  document.querySelectorAll(".article").forEach(a=>{
+    a.classList.toggle("hidden",!saved.includes(a.dataset.title));
+  });
+}
+
+/* Khôi phục nút đã lưu */
+window.addEventListener("load",()=>{
+  const saved=JSON.parse(localStorage.getItem("oceanSaved")||"[]");
+
+  document.querySelectorAll(".article").forEach(a=>{
+    if(saved.includes(a.dataset.title)){
+      const btn=a.querySelector(".save");
+      btn.innerText="★ Đã lưu";
+      btn.classList.add("active");
+    }
+  });
+});
+
+/* Trò chơi trắc nghiệm */
+const questions=[
+{
+ q:"Đại dương bao phủ khoảng bao nhiêu phần trăm bề mặt Trái Đất?",
+ a:["51%","71%","91%"],c:1,
+ why:"Đại dương bao phủ khoảng 71% bề mặt Trái Đất."
+},
+{
+ q:"Loài nào là động vật lớn nhất còn tồn tại?",
+ a:["Cá mập trắng","Cá voi xanh","Cá heo"],c:1,
+ why:"Cá voi xanh là loài động vật lớn nhất còn tồn tại."
+},
+{
+ q:"Ở cá ngựa, cá thể nào mang trứng?",
+ a:["Cá đực","Cá cái","Cả hai"],c:0,
+ why:"Cá ngựa đực có túi ấp trứng."
+},
+{
+ q:"Bạch tuộc có bao nhiêu trái tim?",
+ a:["Một","Hai","Ba"],c:2,
+ why:"Bạch tuộc có ba trái tim."
+},
+{
+ q:"Hành động nào góp phần bảo vệ đại dương?",
+ a:["Xả rác xuống biển","Dùng nhiều nhựa một lần","Hạn chế rác thải nhựa"],c:2,
+ why:"Hạn chế rác thải nhựa giúp giảm ô nhiễm biển."
+}
+];
+
+let index=0,score=0,answered=false;
+
+function renderQuestion(){
+  const q=questions[index];
+  document.getElementById("question").innerHTML=
+    `<h3>Câu ${index+1}/5: ${q.q}</h3>`;
+
+  document.getElementById("answers").innerHTML=
+    q.a.map((a,i)=>
+      `<button class="option" onclick="answer(${i})">
+        ${String.fromCharCode(65+i)}. ${a}
+      </button>`
+    ).join("");
+
+  document.getElementById("feedback").innerText="";
+  document.getElementById("next").style.display="none";
+  answered=false;
+}
+
+function answer(i){
+  if(answered)return;
+  answered=true;
+
+  const q=questions[index];
+  const buttons=document.querySelectorAll(".option");
+
+  if(i===q.c){
+    score++;
+    document.getElementById("feedback").innerText=
+      "🎉 Chính xác! "+q.why;
+  }else{
+    document.getElementById("feedback").innerText=
+      "Chưa chính xác! "+q.why;
+  }
+
+  buttons.forEach(b=>b.disabled=true);
+  document.getElementById("next").style.display="inline-block";
+}
+
+function nextQuestion(){
+  index++;
+
+  if(index>=questions.length){
+    document.getElementById("question").innerHTML=
+      "<h3>🌊 Hoàn thành thử thách!</h3>";
+
+    document.getElementById("answers").innerHTML=
+      `<h2 style="color:#75f5e8">
+        Bạn đạt ${score}/5 điểm!
+      </h2>
+      <p>Cảm ơn bạn đã tham gia khám phá đại dương.</p>
+      <button class="primary" onclick="restartQuiz()">
+        Chơi lại
+      </button>`;
+
+    document.getElementById("feedback").innerText="";
+    document.getElementById("next").style.display="none";
+    return;
+  }
+
+  renderQuestion();
+}
+
+function restartQuiz(){
+  index=0;
+  score=0;
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+
+</body>
+</html>
